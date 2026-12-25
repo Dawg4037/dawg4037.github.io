@@ -3,27 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>dawg4037 — networking, security, self-hosting</title>
-<meta name="description" content="Personal site of dawg4037. Networking, privacy, self-hosting, and a rack in the closet.">
+<title>dawg4037: home network, free tools, honest mistakes</title>
+<meta name="description" content="A home network you can click on, free tools, and videos for the not so techy. The personal site of dawg4037.">
 <link rel="canonical" href="https://dawg4037.com/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#171C21">
+<meta name="theme-color" content="#221D30">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="dawg4037">
-<meta property="og:title" content="dawg4037 — networking, security, self-hosting">
-<meta property="og:description" content="Personal site of dawg4037. Networking, privacy, self-hosting, and a rack in the closet.">
+<meta property="og:title" content="dawg4037: home network, free tools, honest mistakes">
+<meta property="og:description" content="A home network you can click on, free tools, and videos for the not so techy. The personal site of dawg4037.">
 <meta property="og:url" content="https://dawg4037.com/">
 <meta property="og:image" content="https://dawg4037.com/img/og-card.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="dawg4037 — networking, security, self-hosting">
-<meta name="twitter:description" content="Personal site of dawg4037. Networking, privacy, self-hosting, and a rack in the closet.">
-<meta name="twitter:image" content="https://dawg4037.com/img/og-card.jpg">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "dawg4037", "url": "https://dawg4037.com/"}, {"@type": "Person", "name": "dawg4037", "url": "https://dawg4037.com/", "sameAs": ["https://github.com/dawg4037"]}]}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "dawg4037", "url": "https://dawg4037.com/"}, {"@type": "Person", "name": "dawg4037", "url": "https://dawg4037.com/", "sameAs": ["https://github.com/dawg4037", "https://www.youtube.com/@Dawg4037"]}]}</script>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -31,284 +25,132 @@
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="topbar">
-  <div class="wrap topbar-inner">
-    <a class="wordmark" href="/">
-      <span class="wordmark-name">dawg4037</span>
-      <span class="wordmark-sub">Personal Infrastructure</span>
-    </a>
+  <div class="wrap">
+    <a class="wordmark" href="./">dawg4037</a>
     <nav class="nav" aria-label="Primary">
-      <a href="#about">About</a>
-      <a href="#focus">Focus</a>
       <a href="#projects">Projects</a>
-      <a href="#writing">Writing</a>
-      <a href="whatiuse/">What I Use</a>
-      <a class="nav-cta" href="#contact">Contact</a>
+      <a href="#videos">Videos</a>
+      <a href="whatiuse/">The rack</a>
+      <a href="#contact">Contact</a>
     </nav>
   </div>
 </header>
 
 <main id="main">
 
-  <!-- ============ HERO: THE FACEPLATE ============ -->
+  <!-- ============ HERO: the rack is the network map ============ -->
   <section class="hero">
     <div class="wrap">
+      <div class="hero-head">
+        <h1>I run the network, and I read the manual.</h1>
+        <p>This is my home network: one firewall, one switch and six zones, kept apart on purpose.
+        Click a port to see what's on the other end.</p>
+      </div>
 
-      <p class="eyebrow">Rev. 3 &nbsp;·&nbsp; Palm Harbor, FL &nbsp;·&nbsp; Status: <span class="status-ok">operational</span></p>
+      <div class="netmap" id="network">
+        <svg class="cables" aria-hidden="true"></svg>
 
-      <h1 class="hero-title">
-        I run the network,<br>
-        <em>and I read the manual.</em>
-      </h1>
-
-      <p class="hero-lede">
-        Networking, security, and self-hosting — done on real hardware I own, in a closet I can
-        physically walk to. This site documents what I build, what I break, and what I learn
-        putting it back together.
-      </p>
-
-      <!-- Signature element: rack faceplate -->
-      <div class="faceplate" role="img" aria-label="Illustration: a rack-mounted device faceplate labelled dawg4037, with six ports representing areas of focus.">
-        <span class="screw screw-tl"></span>
-        <span class="screw screw-bl"></span>
-        <span class="screw screw-tr"></span>
-        <span class="screw screw-br"></span>
-
-        <div class="faceplate-brand">
-          <span class="fp-model">DAWG-4037</span>
-          <span class="fp-class">Managed Human · 1U</span>
+        <div class="rackunit">
+          <div class="unit-label"><b>Firewall</b><span>pfSense</span></div>
+          <div class="lcd" role="status"><span class="lcd-text">6 zones up. Click a port.</span></div>
+          <div class="uplinks"><span class="jack" id="fw-lan"></span></div>
         </div>
 
-        <div class="faceplate-ports">
-          <div class="port" data-label="Network Security">
-            <span class="led led-on"></span>
-            <span class="jack"></span>
-            <span class="port-no">01</span>
+        <div class="rackunit">
+          <div class="unit-label"><b>Switch</b><span>TP-Link</span></div>
+          <div class="ports">
+        <button class="port" type="button" aria-pressed="false" aria-label="Port 1, Main" style="--c:var(--blue)"><span class="jack"></span><span class="led"></span></button>
+        <button class="port" type="button" aria-pressed="false" aria-label="Port 2, Admin" style="--c:var(--white)"><span class="jack"></span><span class="led"></span></button>
+        <button class="port" type="button" aria-pressed="false" aria-label="Port 3, Flux" style="--c:var(--green)"><span class="jack"></span><span class="led"></span></button>
+        <button class="port" type="button" aria-pressed="false" aria-label="Port 4, Gadgets" style="--c:var(--yellow)"><span class="jack"></span><span class="led"></span></button>
+        <button class="port" type="button" aria-pressed="false" aria-label="Port 5, Lab" style="--c:var(--magenta)"><span class="jack"></span><span class="led"></span></button>
+        <button class="port" type="button" aria-pressed="false" aria-label="Port 6, Guest" style="--c:var(--orange)"><span class="jack"></span><span class="led"></span></button>
           </div>
-          <div class="port" data-label="Privacy &amp; Control">
-            <span class="led led-on"></span>
-            <span class="jack"></span>
-            <span class="port-no">02</span>
-          </div>
-          <div class="port" data-label="Decentralized Tech">
-            <span class="led led-on"></span>
-            <span class="jack"></span>
-            <span class="port-no">03</span>
-          </div>
-          <div class="port" data-label="System Administration">
-            <span class="led led-on"></span>
-            <span class="jack"></span>
-            <span class="port-no">04</span>
-          </div>
-          <div class="port" data-label="Custom Development">
-            <span class="led led-on"></span>
-            <span class="jack"></span>
-            <span class="port-no">05</span>
-          </div>
-          <div class="port" data-label="Always Learning">
-            <span class="led led-amber"></span>
-            <span class="jack"></span>
-            <span class="port-no">06</span>
-          </div>
+          <div class="uplinks"><span class="jack" id="sw-up"></span></div>
         </div>
 
-        <div class="faceplate-readout">
-          <span class="fp-hint">hover a port</span>
-          <span class="fp-out" id="fp-out">6 ports · 5 linked · 1 negotiating</span>
-        </div>
-      </div>
-
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#projects">See what I've built</a>
-        <a class="btn" href="whatiuse/">Inspect the hardware</a>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ============ ABOUT ============ -->
-  <section class="unit" id="about">
-    <div class="wrap unit-inner">
-      <div class="unit-rail">
-        <span class="u-no">U1</span>
-        <span class="u-name">About</span>
-      </div>
-      <div class="unit-body">
-        <h2 class="unit-title">A technologist who prefers owning the box</h2>
-        <p class="unit-lede">
-          Passionate about networking, security, and the freedom that comes from actually
-          understanding the thing you depend on.
-        </p>
-
-        <div class="grid-3">
-          <article class="card">
-            <h3>Who I am</h3>
-            <p>A technology enthusiast focused on networking and security. I believe in privacy,
-            decentralization, and taking control of your own digital footprint. Always learning,
-            always building.</p>
-          </article>
-          <article class="card">
-            <h3>What I do</h3>
-            <p>Run a homelab that is also a classroom: pfSense at the edge, Proxmox on a PowerEdge,
-            HAProxy in front, certs I renew myself. If it can be self-hosted, I'd rather host it.</p>
-          </article>
-          <article class="card">
-            <h3>Where it's going</h3>
-            <p>From curiosity to capability. I document the journey as I go — including the parts
-            where the cert expires and the whole thing falls over. Those are the useful parts.</p>
-          </article>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ FOCUS ============ -->
-  <section class="unit" id="focus">
-    <div class="wrap unit-inner">
-      <div class="unit-rail">
-        <span class="u-no">U2</span>
-        <span class="u-name">Focus</span>
-      </div>
-      <div class="unit-body">
-        <h2 class="unit-title">Areas of focus</h2>
-        <p class="unit-lede">Six ports on the faceplate. Here's what's plugged into each.</p>
-
-        <dl class="spec-table">
-          <div class="spec-row">
-            <dt><span class="spec-idx">01</span> Network Security</dt>
-            <dd>Firewall rules, VLAN segmentation, and secure architectures — designed, then deliberately attacked.</dd>
-          </div>
-          <div class="spec-row">
-            <dt><span class="spec-idx">02</span> Privacy &amp; Control</dt>
-            <dd>Owning your identity and your data, instead of renting them back from someone else.</dd>
-          </div>
-          <div class="spec-row">
-            <dt><span class="spec-idx">03</span> Decentralized Tech</dt>
-            <dd>Distributed infrastructure and censorship-resistant hosting — what works, what's hype.</dd>
-          </div>
-          <div class="spec-row">
-            <dt><span class="spec-idx">04</span> System Administration</dt>
-            <dd>Hypervisors, reverse proxies, certificates, and the unglamorous work of keeping uptime.</dd>
-          </div>
-          <div class="spec-row">
-            <dt><span class="spec-idx">05</span> Custom Development</dt>
-            <dd>Building the tool when the tool doesn't exist. Usually small, usually sharp.</dd>
-          </div>
-          <div class="spec-row">
-            <dt><span class="spec-idx">06</span> Continuous Learning</dt>
-            <dd>The port that never finishes negotiating. That's the point.</dd>
-          </div>
-        </dl>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ PROJECTS ============ -->
-  <section class="unit" id="projects">
-    <div class="wrap unit-inner">
-      <div class="unit-rail">
-        <span class="u-no">U3</span>
-        <span class="u-name">Projects</span>
-      </div>
-      <div class="unit-body">
-        <h2 class="unit-title">Projects &amp; experiments</h2>
-        <p class="unit-lede">Things I've built, and things I'm still arguing with.</p>
-
-        <div class="grid-3">
-          <article class="card card-project">
-            <span class="card-state state-live">live</span>
-            <h3>This site</h3>
-            <p>Hand-written HTML and CSS, versioned in git, served from GitHub Pages. No CMS, no
-            plugins, no database. Previously WordPress on Flux — the rewrite removed roughly
-            everything that could break.</p>
-            <ul class="tags">
-              <li>HTML</li><li>CSS</li><li>Git</li><li>Static</li>
-            </ul>
-          </article>
-
-          <article class="card card-project">
-            <a class="card-photo" href="whatiuse/#buildlog"><img src="img/thumb/2025-07-17-145544.jpg" width="540" height="720" loading="lazy" alt="The homelab rack in mid-2025: UniFi switch on top, a Dell G5 glowing pink, the PowerEdge R620 and TP-Link switch below."></a>
-            <span class="card-state state-live">live</span>
-            <h3>The homelab</h3>
-            <p>pfSense at the edge with HAProxy reverse-proxying services behind it. Proxmox on a
-            Dell PowerEdge R620 running the workloads. Let's Encrypt certs, automated — eventually
-            correctly.</p>
-            <ul class="tags">
-              <li>pfSense</li><li>Proxmox</li><li>HAProxy</li><li>ACME</li>
-            </ul>
-            <p style="margin-top:14px"><a href="whatiuse/#buildlog">See the build log →</a></p>
-          </article>
-
-          <article class="card card-project">
-            <span class="card-state state-wip">ongoing</span>
-            <h3>Privacy tooling</h3>
-            <p>Testing and documenting privacy tools, VPNs, and secure comms — what actually holds up
-            under scrutiny versus what just markets well. Findings get written up here.</p>
-            <ul class="tags">
-              <li>Privacy</li><li>Security</li><li>Research</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ WRITING ============ -->
-  <section class="unit" id="writing">
-    <div class="wrap unit-inner">
-      <div class="unit-rail">
-        <span class="u-no">U4</span>
-        <span class="u-name">Writing</span>
-      </div>
-      <div class="unit-body">
-        <h2 class="unit-title">Recent writing</h2>
-        <p class="unit-lede">Notes from the closet.</p>
-
-        <ul class="post-list">
-          <li>
-            <a href="posts/watch-it-morph.html">
-              <time datetime="2025-10">2025 · 10</time>
-              <span class="post-title">Watch it Morph</span>
-              <span class="post-desc">This site, like the skill set behind it, is under constant revision. A note on building in public.</span>
-              <span class="post-go" aria-hidden="true">→</span>
-            </a>
-          </li>
-          <li>
-            <a href="posts/why-networking-and-security.html">
-              <time datetime="2023">2023</time>
-              <span class="post-title">Why Networking and Security?</span>
-              <span class="post-desc">Why understanding the pipes matters more now than it ever has, and how I got hooked.</span>
-              <span class="post-go" aria-hidden="true">→</span>
-            </a>
-          </li>
-          <li>
-            <a href="posts/hosting-on-flux.html">
-              <time datetime="2025">2025</time>
-              <span class="post-title">Hosting on Flux</span>
-              <span class="post-desc">What decentralized hosting delivered, what it didn't, and why this site eventually left.</span>
-              <span class="post-go" aria-hidden="true">→</span>
-            </a>
-          </li>
+        <ul class="zones">
+      <li class="zone" style="--c:var(--blue)"><button type="button" aria-pressed="false" data-say="MAIN: the desktop I use all day. Kept apart from anything with a cloud app in it."><b>Main</b>My everyday desktop.</button></li>
+      <li class="zone" style="--c:var(--white)"><button type="button" aria-pressed="false" data-say="ADMIN: where the server gets managed. Nobody hangs out in here."><b>Admin</b>The server's controls.</button></li>
+      <li class="zone" style="--c:var(--green)"><button type="button" aria-pressed="false" data-say="FLUX: these talk to strangers on the internet all day, so they get their own room."><b>Flux</b>The machines that run my Flux nodes.</button></li>
+      <li class="zone" style="--c:var(--yellow)"><button type="button" aria-pressed="false" data-say="GADGETS: if a TV gets nosy, there is nothing in here for it to find."><b>Gadgets</b>Wi-Fi, TVs and smart stuff.</button></li>
+      <li class="zone" style="--c:var(--magenta)"><button type="button" aria-pressed="false" data-say="LAB: new stuff starts here. If it breaks, it breaks alone."><b>Lab</b>Things I'm trying out and may regret.</button></li>
+      <li class="zone" style="--c:var(--orange)"><button type="button" aria-pressed="false" data-say="GUEST: straight out to the internet. Hello, goodbye."><b>Guest</b>Internet and nothing else.</button></li>
         </ul>
       </div>
     </div>
   </section>
 
-  <!-- ============ CONTACT ============ -->
-  <section class="unit unit-last" id="contact">
-    <div class="wrap unit-inner">
-      <div class="unit-rail">
-        <span class="u-no">U5</span>
-        <span class="u-name">Contact</span>
+  <!-- ============ PROJECTS ============ -->
+  <section class="band band-line" id="projects">
+    <div class="wrap">
+      <div class="band-head">
+        <h2>Things I've built</h2>
+        <p>I'm not a programmer. I describe what I want, argue with an AI until it works, and then use it myself.</p>
       </div>
-      <div class="unit-body">
-        <h2 class="unit-title">Let's connect</h2>
-        <p class="unit-lede">
-          Into networking, security, or self-hosting? I'm always up for comparing notes.
-        </p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="mailto:jarvis_honeycutt@dawg4037.com">Email me</a>
-          <a class="btn" href="https://github.com/dawg4037">GitHub</a>
+      <div class="projects">
+        <article class="project">
+          <a class="shotlink" href="https://27feet.app"><img src="img/27feet.jpg" width="1040" height="650" loading="lazy" alt="27 Feet: a cornhole board with buttons to practice, play a friend, or join an event."></a>
+          <h3>27 Feet</h3>
+          <p>A cornhole app for keeping score, practicing alone and running game night. The solo games work without signing in.</p>
+          <div class="links"><a href="https://27feet.app">Play at 27feet.app</a></div>
+        </article>
+        <article class="project">
+          <a class="shotlink" href="https://noderewardcalculator.app.runonflux.io/"><img src="img/node-calculator.jpg" width="1040" height="650" loading="lazy" alt="Flux Node Calculator: a chart of block rewards stepping down over time, above a table of node tiers."></a>
+          <h3>Flux Node Calculator</h3>
+          <p>What a Flux node might earn, what it costs to run and when it breaks even, using live network numbers. Free and open source.</p>
+          <div class="links"><a href="https://noderewardcalculator.app.runonflux.io/">Open the calculator</a> <a href="https://github.com/Dawg4037/flux-node-calculator">See the code</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ NOT TOO TECHY ============ -->
+  <section class="band yellow" id="videos">
+    <div class="wrap">
+      <div class="intro">
+        <h2>Not Too Techy</h2>
+        <p>My YouTube channel for the not so techy. Just a dummy fumbling his way thru it: we learn together,
+        make mistakes, then fix them.</p>
+        <a class="btn" href="https://www.youtube.com/@Dawg4037">Watch on YouTube</a>
+      </div>
+      <ul class="playlist">
+        <li><a href="mission-control/"><b>Mission Control: a free dashboard for your PC</b><span>Guide</span><span>Weather, radar, the space station and your PC's vital signs on one screen</span></a></li>
+        <li><a href="https://www.youtube.com/watch?v=hRtMiI0WMXk"><b>Uptime Kuma on Docker Desktop</b><span>Video</span><span>Know when your stuff goes down</span></a></li>
+        <li><a href="https://www.youtube.com/watch?v=pGp22jqj8mw"><b>Titan Node on Flux Tutorial</b><span>Video</span><span>Staking on a shared Flux node</span></a></li>
+        <li><a href="https://www.youtube.com/watch?v=Zka2Mg4RAkI"><b>Zelcore Bip44 Wallet Setup</b><span>Video</span><span>Getting your wallet going</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ THE RACK ============ -->
+  <section class="band rackband" id="rack">
+    <div class="wrap">
+      <a class="photo" href="whatiuse/"><img src="img/full/2025-07-17-145544-r.jpg" width="1200" height="1600" loading="lazy" alt="The homelab rack in mid-2025: switches on top, graphics cards on risers, a Dell G5 glowing pink, and the PowerEdge R620 below with a TP-Link switch on it."></a>
+      <div class="words">
+        <h2>I'd rather own the box</h2>
+        <p>I like privacy, networking and actually understanding the things I depend on. So I run my own firewall,
+        my own server and my own certificates.</p>
+        <p>I write down what I build and what I break, including the time a certificate expired and locked me out of
+        my own server. Those are the useful parts.</p>
+        <div class="btns">
+          <a class="btn" href="whatiuse/">See the hardware</a>
+          <a class="btn btn-line" href="whatiuse/#buildlog">Three years of photos</a>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="band band-line contact" id="contact">
+    <div class="wrap">
+      <div>
+        <h2>Compare notes?</h2>
+        <p>Networking, self-hosting or cornhole. I'm up for any of it.</p>
+      </div>
+      <div class="btns">
+        <a class="btn" href="mailto:jarvis_honeycutt@dawg4037.com">Email me</a>
+        <a class="btn btn-line" href="https://github.com/dawg4037">GitHub</a>
       </div>
     </div>
   </section>
@@ -316,13 +158,12 @@
 </main>
 
 <footer class="foot">
-  <div class="wrap foot-inner">
-    <span>dawg4037.com</span>
-    <span class="foot-mid">Static HTML · GitHub Pages · no cookies, no trackers</span>
-    <span>Palm Harbor, FL</span>
+  <div class="wrap">
+    <span>dawg4037, Palm Harbor, FL</span>
+    <span>No cookies, no trackers, no fonts from Google</span>
   </div>
 </footer>
 
-<script src="js/site.js"></script>
+<script src="js/netmap.js"></script>
 </body>
 </html>

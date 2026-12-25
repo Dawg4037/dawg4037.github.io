@@ -10,31 +10,26 @@ that could break.
 
 ```
 .
-├── index.html            # homepage
+├── index.html               # homepage, with the network map
+├── whatiuse/index.html      # hardware, CRT and photo build log
+├── mission-control/index.html  # how-to guide for the dashboard
 ├── 404.html
-├── CNAME                 # custom domain for GitHub Pages
-├── css/
-│   ├── style.css         # site styles
-│   └── crt.css           # CRT terminal component
-├── js/
-│   ├── site.js           # faceplate port readout (homepage)
-│   └── crt.js            # CRT terminal driver
-├── whatiuse/
-│   └── index.html        # hardware inventory + CRT
-└── posts/
-    ├── watch-it-morph.html
-    ├── why-networking-and-security.html
-    └── hosting-on-flux.html
+├── CNAME                    # custom domain for GitHub Pages
+├── css/style.css            # site styles
+├── css/crt.css              # CRT terminal component
+├── js/netmap.js             # draws the patch cables, handles clicks
+├── js/crt.js                # CRT terminal driver
+├── fonts/                   # served from here, not from Google
+└── img/
 ```
 
 ## Design
 
-Technical spec sheet, not neon cyberpunk. Light chassis-grey field with dark
-instrument panels. Green is semantic — it only ever means *link up*.
+The rack after dark. Colour comes from the patch cables: one per network zone.
 
-- Type: IBM Plex (Condensed for display, Sans for prose, Mono for data)
-- Signature elements: the rack faceplate (homepage) and the CRT terminal (What I Use)
-- Sections are numbered as rack units (U1, U2, …)
+- Type: Saira Semi Condensed for headings, Atkinson Hyperlegible Next for text, VT323 on screens
+- Signature elements: the clickable network map (homepage) and the CRT terminal (What I Use)
+- The map stays vague on purpose: no addresses, VLAN numbers or hostnames
 
 ## The CRT component
 
@@ -63,7 +58,7 @@ the boot script in a JSON block inside it:
 
 Each line is `[text, class, speed]`.
 `class` is `""`, `"dim"`, `"warn"` or `"hi"`. `speed` is ms per character;
-`0` prints the line instantly. `data-loop` is the pause before it restarts
+`0` prints the line instantly. A `"\f"` line waits, then clears the screen. `data-loop` is the pause before it restarts
 (`0` to run once).
 
 ## Local preview
@@ -77,9 +72,3 @@ python3 -m http.server 8000
 ## Deploy
 
 Push to `main`. GitHub Pages does the rest.
-
-## To do
-
-- [ ] Migrate the three blog posts from the WordPress export (`posts/` are stubs)
-- [ ] Add images
-- [ ] Point DNS at GitHub Pages, then decommission the Flux instance

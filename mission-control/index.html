@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mission Control: a free dashboard for your PC | dawg4037</title>
+<meta name="description" content="A free dashboard for your Windows PC that looks like mission control. Weather, radar, the space station, news and PC stats on one screen. How to set it up.">
+<link rel="canonical" href="https://dawg4037.com/mission-control/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#221D30">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="dawg4037">
+<meta property="og:title" content="Mission Control: a free dashboard for your PC | dawg4037">
+<meta property="og:description" content="A free dashboard for your Windows PC that looks like mission control. Weather, radar, the space station, news and PC stats on one screen. How to set it up.">
+<meta property="og:url" content="https://dawg4037.com/mission-control/">
+<meta property="og:image" content="https://dawg4037.com/img/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Mission Control: a free dashboard for your PC", "url": "https://dawg4037.com/mission-control/", "author": {"@type": "Person", "name": "dawg4037", "url": "https://dawg4037.com/", "sameAs": ["https://github.com/dawg4037", "https://www.youtube.com/@Dawg4037"]}, "image": "https://dawg4037.com/img/og-card.jpg"}</script>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="wordmark" href="../">dawg4037</a>
+    <nav class="nav" aria-label="Primary">
+      <a href="../#projects">Projects</a>
+      <a href="../#videos">Videos</a>
+      <a href="../whatiuse/">The rack</a>
+      <a href="../#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <article class="guide">
+    <div class="wrap">
+      <div class="pagehead"><h1>Mission Control: a free dashboard for your PC</h1></div>
+      <div class="prose">
+        <p>I wanted one screen that showed me the weather, the tides, where the space station is, and
+        whether my PC was sweating. Now I have one. It looks like I'm about to launch a rocket.
+        Mostly I'm checking if I need a jacket.</p>
+
+        <p>Mission Control is free, it runs on your own Windows PC, and there's no account to make.
+        I'm not a programmer. I told an AI what I wanted, and we went back and forth until it worked.
+        If I can run it, you can too.</p>
+
+        <!-- When the video is up, point the second button at the video instead of the channel -->
+        <div class="btns">
+          <a class="btn" href="https://github.com/Dawg4037/mission-control">Get it on GitHub</a>
+          <a class="btn btn-line" href="https://www.youtube.com/@Dawg4037">Watch on Not Too Techy</a>
+        </div>
+
+        <h2>Set it up</h2>
+        <ol>
+          <li><strong>Download it.</strong> On the <a href="https://github.com/Dawg4037/mission-control">GitHub page</a>, click the green
+          <strong>Code</strong> button, then <strong>Download ZIP</strong>.</li>
+          <li><strong>Unzip it.</strong> Right-click the ZIP and choose <strong>Extract All</strong>.</li>
+          <li><strong>Get Python.</strong> It's the free program that runs the dashboard. On Python's
+          <a href="https://www.python.org/downloads/windows/">Windows downloads page</a>, open the latest
+          <strong>Python install manager</strong>, download the <strong>Installer (MSIX)</strong>, open
+          it and click <strong>Install</strong>. If it asks about adding something to your PATH, say yes.
+          Already have Python? Skip this one.</li>
+          <li><strong>Start it.</strong> Open the folder and double-click <strong>start_dashboard</strong>.
+          The first time can take a few minutes while Python finishes setting up. Then the dashboard
+          opens in your browser.</li>
+        </ol>
+
+        <p>Leave the small "Mission Control Server" window open. Close it and the lights go out.</p>
+
+        <p>Windows may ask if you trust the file. That's normal for a download, and you can open any of
+        the files in Notepad first to see what they do.</p>
+
+        <h2>Make it yours</h2>
+        <p>It starts out pointed at Kennedy Space Center, because of course it does. Everything you'd want
+        to change is in one file called <code>settings.ini</code>. Double-click it and it opens in Notepad.</p>
+        <ul>
+          <li><strong>Your station name.</strong> Whatever you want at the top left of the screen.</li>
+          <li><strong>Your location.</strong> In Google Maps, right-click your town. The two numbers at the
+          top of the menu are your latitude and longitude, in that order.</li>
+          <li><strong>Your radar.</strong> Find the four-letter station nearest you at
+          <a href="https://radar.weather.gov">radar.weather.gov</a>.</li>
+          <li><strong>Your tides.</strong> Find your nearest station number at
+          <a href="https://tidesandcurrents.noaa.gov">tidesandcurrents.noaa.gov</a>. Not near the coast?
+          Leave it blank.</li>
+          <li><strong>Your time zone.</strong> The four choices are listed in the file.</li>
+          <li><strong>Your news and videos.</strong> Add your local station's RSS feed and the YouTube
+          channels you actually watch.</li>
+        </ul>
+        <p>Save the file, close the "Mission Control Server" window, and start it again.</p>
+
+        <h2>Keep the NASA picture working</h2>
+        <p>The picture of the day starts out on a shared key that runs out fast. Get your own free one at
+        <a href="https://api.nasa.gov">api.nasa.gov</a> and paste it after <code>api_key =</code> in the
+        same file.</p>
+
+        <h2>If something goes wrong</h2>
+        <ul>
+          <li><strong>It says Python is not installed.</strong> Go back to step 3, then try again.</li>
+          <li><strong>A panel says OFFLINE.</strong> The site it reads is down, or your internet is. It
+          keeps trying on its own.</li>
+          <li><strong>You changed a setting and nothing happened.</strong> Close the server window and
+          start it again.</li>
+          <li><strong>Everything is frozen, even the clock.</strong> Mine did that once. The file had been
+          cut off during a copy. Download a fresh one.</li>
+        </ul>
+
+        <h2>Good to know</h2>
+        <p>It only runs on your own PC, so nobody else can open it. Weather alerts, radar and tides cover
+        the United States only. The screen also dims itself from 11 PM to 7 AM, so it won't light up the
+        room.</p>
+
+        <p>Got stuck, or want to show me yours? Leave a comment on
+        <a href="https://www.youtube.com/@Dawg4037">Not Too Techy</a>.</p>
+
+      </div>
+    </div>
+  </article>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>dawg4037, Palm Harbor, FL</span>
+    <span>No cookies, no trackers, no fonts from Google</span>
+  </div>
+</footer>
+</body>
+</html>

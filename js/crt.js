@@ -5,6 +5,7 @@
    Script format: [ [text, class, speed], ... ]
      class: "" | "dim" | "warn" | "hi"
      speed: ms per character; 0 prints the line instantly
+   A line whose text is "\f" waits `speed` ms, then clears the screen.
 */
 
 (function () {
@@ -58,7 +59,10 @@
       var done = [];
 
       if (reduce) {                        // no motion: print it all at once
-        SCRIPT.forEach(function (l) { done.push({ text: l[0], cls: l[1] }); });
+        SCRIPT.some(function (l) {         // first screenful only
+          if (l[0] === '\f') return true;
+          done.push({ text: l[0], cls: l[1] });
+        });
         render(done, null);
         return;
       }
@@ -71,6 +75,11 @@
         var text  = SCRIPT[i][0];
         var cls   = SCRIPT[i][1];
         var speed = SCRIPT[i][2];
+
+        if (text === '\f') {               // hold, then clear the screen
+          wait(speed, function () { done = []; render(done, null); line(i + 1); });
+          return;
+        }
 
         if (!speed || text === '') {       // instant line
           done.push({ text: text, cls: cls });
